@@ -1,0 +1,10 @@
+# Minimal config: alerts are grouped and shown in the Alertmanager UI (http://localhost:9093).
+# To send real notifications, add an email/Slack receiver here, with credentials kept out of Git.
+route:
+  receiver: default
+  group_by: ["alertname"]
+  group_wait: 10s
+  repeat_interval: 1h
+
+receivers:
+  - name: default
