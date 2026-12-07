@@ -34,3 +34,10 @@ jobs:
 
       - name: Build and test with Maven
         run: mvn -B clean verify
+
+      # 3. SAST + Quality Gate (fails the job if the gate fails)
+      - name: SonarCloud analysis
+        if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:5.1.0.4751:sonar
