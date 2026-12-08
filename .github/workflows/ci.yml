@@ -22,6 +22,10 @@ jobs:
           fetch-depth: 0   # Gitleaks needs the full Git history
 
       # 1. Secrets scan
+      # 1. Secrets scan
+      # 1. Secrets scan
+      # 1. Secrets scan
+
       - name: Gitleaks scan
         uses: gitleaks/gitleaks-action@v2
         env:
